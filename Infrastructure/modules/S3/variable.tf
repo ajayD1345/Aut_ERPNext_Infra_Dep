@@ -1,0 +1,9 @@
+variable "bucket_name" {}
+variable "environment" {}
+variable "prevent_destroy" {}
+variable "versioning_status" {}
+variable "encryption_algorithm" {}
+variable "enable_logging" {}
+variable "log_target_bucket" {}
+variable "log_target_prefix" {}
+variable "prefixes" {}

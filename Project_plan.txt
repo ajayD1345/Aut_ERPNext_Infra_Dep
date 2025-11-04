@@ -1,0 +1,49 @@
+Phase 1. Infrastructure Design & Provisioning
+Goal: Build a secure, scalable AWS infrastructure to host ERPNext application and all its supporting services ensuring they are fully automated with Terraform.
+Architecture Blueprint For The Infrastructure Folder Structure:
+```
+infrastructure/
+├── backend/
+│   ├── main.tf
+│   └── variables.tf      # Where Terraform state files are stored.
+│
+├── vpc/
+│   ├── main.tf
+│   ├── variables.tf      # VPC, subnets, route tables, gateways
+│   └── outputs.tf
+│
+├── EKS/
+│   ├── main.tf
+│   ├── variables.tf      # EKS cluster & node groups
+│   └── outputs.tf
+│
+├── RDS/
+│   ├── main.tf
+│   ├── variables.tf       # PostgreSQL or MariaDB instance
+│   └── outputs.tf
+│
+├── S3/
+│   ├── main.tf
+│   ├── variables.tf       # Backup bucket & remote state bucket
+│   └── outputs.tf
+│
+├── IAM/
+│   ├── main.tf
+│   ├── variables.tf       # IAM roles & policies for Terraform, EKS, RDS
+│   └── outputs.tf
+│
+├── cloudwatch/
+│   ├── main.tf
+│   ├── variables.tf       # Sets up monitoring, metrics, and logging.
+│   └── outputs.tf
+│
+├── security/
+│   ├── main.tf
+│   ├── variables.tf       # Handles additional security and compliance layers.
+│   └── outputs.tf
+│
+├── main.tf                    # Entry point
+├── variables.tf               # Input variables
+└── outputs.tf                 # Output resources
+
+```
