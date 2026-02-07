@@ -15,8 +15,8 @@ resource "aws_eks_cluster" "main" {
   }
 
   tags = {
-    Name        = "${var.project_name}-eks-cluster"
-    Environment = var.environment
+    Name        = "${var.project_name}-eks-1-cluster"
+    Environment = var.env
   }
 }
 
